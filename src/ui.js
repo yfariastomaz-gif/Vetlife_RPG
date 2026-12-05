@@ -1,9 +1,11 @@
-import { CHARACTERS, FAQ, MAP_AREAS } from "./data.js";
-import { currentCharacter, getProgress, clockText, getUnlockedAreas } from "./state.js";
-import { getCharacterPortraitURL } from "./sprites.js";
-import { runTaskMinigame } from "./minigames.js";
+(() => {
+const VL = (window.VetLife = window.VetLife || {});
+const { CHARACTERS, FAQ, MAP_AREAS } = VL.data;
+const { currentCharacter, getProgress, clockText, getUnlockedAreas } = VL.state;
+const { getCharacterPortraitURL } = VL.sprites;
+const { runTaskMinigame } = VL.minigames;
 
-export function createUI() {
+function createUI() {
   const $ = id => document.getElementById(id);
   let toastTimer;
   let activeModalClose = null;
@@ -155,3 +157,6 @@ export function createUI() {
 
   return { render, toast, openModal, closeModal, levelChoice, showJournal, startTaskGame };
 }
+
+VL.ui = { createUI };
+})();

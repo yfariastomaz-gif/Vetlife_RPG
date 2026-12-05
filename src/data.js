@@ -1,7 +1,9 @@
-export const WORLD_WIDTH = 1600;
-export const WORLD_HEIGHT = 1200;
+(() => {
+const VL = (window.VetLife = window.VetLife || {});
+const WORLD_WIDTH = 1600;
+const WORLD_HEIGHT = 1200;
 
-export const CHARACTERS = [
+const CHARACTERS = [
   {
     id: "mimi",
     name: "Mimi",
@@ -38,7 +40,7 @@ export const CHARACTERS = [
 ];
 
 // 15 regiões do mapa grande (1600x1200) — cada nível desbloqueia uma nova parte!
-export const MAP_AREAS = [
+const MAP_AREAS = [
   {
     id: "central",
     unlockLevel: 1,
@@ -161,7 +163,7 @@ export const MAP_AREAS = [
   }
 ];
 
-export const TASKS = {
+const TASKS = {
   easy: [
     { minLevel: 1, name: "Repor a ração dos comedouros", place: "food", action: "food", deadline: 10, detail: "Despeje a porção ideal sem transbordar." },
     { minLevel: 1, name: "Trocar a água dos bebedouros", place: "water", action: "water", deadline: 11, detail: "Encha o bebedouro até a marca de água fresca." },
@@ -197,7 +199,7 @@ export const TASKS = {
   ]
 };
 
-export const FAQ = [
+const FAQ = [
   {
     category: "Como jogar",
     items: [
@@ -231,3 +233,6 @@ export const FAQ = [
     ]
   }
 ];
+
+VL.data = { WORLD_WIDTH, WORLD_HEIGHT, CHARACTERS, MAP_AREAS, TASKS, FAQ };
+})();

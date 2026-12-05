@@ -1,6 +1,8 @@
-import { createWorld } from "./world.js";
-import { createUI } from "./ui.js";
-import { loadState, saveState, completeTask, advanceHour, finishDay, setCharacter, currentCharacter } from "./state.js";
+(() => {
+const VL = window.VetLife;
+const { createWorld } = VL.world;
+const { createUI } = VL.ui;
+const { loadState, saveState, completeTask, advanceHour, finishDay, setCharacter, currentCharacter } = VL.state;
 
 const canvas = document.getElementById("gameCanvas");
 const world = createWorld(canvas);
@@ -170,3 +172,4 @@ ui.render(state);
 requestAnimationFrame(frame);
 saveState(state);
 window.addEventListener("beforeunload", () => saveState(state));
+})();

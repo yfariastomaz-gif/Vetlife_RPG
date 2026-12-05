@@ -1,6 +1,6 @@
 # 🐾 VetLife RPG — Clínica & Companhia
 
-> Um jogo 2D de aventura, simulação e gerenciamento de rotina veterinária em **pixel art 16-bit** (inspirado em RPGs de fazenda clássicos), desenvolvido integralmente em **HTML5 Canvas, CSS3 e JavaScript puro (ES Modules)** — sem necessidade de frameworks, build steps, chaves de API ou servidor backend.
+> Um jogo 2D de aventura, simulação e gerenciamento de rotina veterinária em **pixel art 16-bit** (inspirado em RPGs de fazenda clássicos), desenvolvido integralmente em **HTML5 Canvas, CSS3 e JavaScript puro** — sem necessidade de frameworks, build steps, chaves de API ou servidor backend.
 
 ---
 
@@ -139,23 +139,24 @@ Cada tarefa executada abre uma cena interativa em Canvas 60fps com animação e 
 
 ## 🚀 Como Executar o Projeto
 
-> **Importante**: Como o projeto utiliza **ES Modules** (`<script type="module" src="./src/main.js">`), execute-o através de um servidor HTTP local (não diretamente via `file://`).
-
-### Opção 1: Visual Studio Code + Live Server (Recomendado)
-1. Clone o repositório:
+### Opção 1: Abrir Diretamente no Navegador (`file://`)
+1. Clone ou baixe o repositório:
    ```bash
    git clone https://github.com/yfariastomaz-gif/Vetlife_RPG.git
    ```
-2. Abra a pasta no **VS Code**.
-3. Clique com o botão direito em `index.html` e escolha **Open with Live Server** (porta `5500` pré-configurada em `.vscode/settings.json`).
+2. Dê um duplo clique em `index.html` para abrir diretamente no navegador (Chrome, Edge ou Firefox).
 
-### Opção 2: Python HTTP Server
+### Opção 2: Visual Studio Code + Live Server (Recomendado para desenvolvimento)
+1. Abra a pasta do projeto no **VS Code**.
+2. Clique com o botão direito em `index.html` e escolha **Open with Live Server** (porta `5500` pré-configurada em `.vscode/settings.json`).
+
+### Opção 3: Python HTTP Server
 ```bash
 python -m http.server 8000
 ```
 Acesse `http://localhost:8000` no navegador.
 
-### Opção 3: Node.js
+### Opção 4: Node.js
 ```bash
 npx serve .
 ```

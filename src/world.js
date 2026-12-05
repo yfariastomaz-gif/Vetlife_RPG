@@ -1,5 +1,7 @@
-import { CHARACTERS, MAP_AREAS, WORLD_WIDTH, WORLD_HEIGHT } from "./data.js";
-import { getPetSprite, getPlayerFrames, getPropSprite, drawPixelSprite } from "./sprites.js";
+(() => {
+const VL = (window.VetLife = window.VetLife || {});
+const { CHARACTERS, MAP_AREAS, WORLD_WIDTH, WORLD_HEIGHT } = VL.data;
+const { getPetSprite, getPlayerFrames, getPropSprite, drawPixelSprite } = VL.sprites;
 
 const VIEW_W = 480;
 const VIEW_H = 300;
@@ -34,7 +36,7 @@ const BUILDINGS = [
 ];
 
 // Estações interativas no mundo (place corresponde ao task.place)
-export const STATIONS = [
+const STATIONS = [
   { id: "reception", area: "central",        x: 800,  y: 516, prop: "reception",   label: "Recepção & Fichas", unlockLevel: 1 },
   { id: "food",      area: "central",        x: 640,  y: 595, prop: "food",        label: "Comedouros",        unlockLevel: 1 },
   { id: "water",     area: "central",        x: 960,  y: 595, prop: "water",       label: "Bebedouro Central", unlockLevel: 1 },
@@ -55,7 +57,7 @@ export const STATIONS = [
 ];
 
 // Pacientes pixel-art espalhados pelas áreas
-export const WORLD_PETS = [
+const WORLD_PETS = [
   { id: "bidu",     name: "Bidu",     kind: "Cão Caramelo",    sprite: "dog_golden",    x: 745,  y: 645, unlockLevel: 1,  place: "central_pet" },
   { id: "luna",     name: "Luna",     kind: "Gata Laranja",    sprite: "cat_orange",    x: 865,  y: 635, unlockLevel: 1,  place: "central_pet" },
   { id: "misty",    name: "Misty",    kind: "Gata Cinza",      sprite: "cat_gray",      x: 1215, y: 525, unlockLevel: 2,  place: "bath" },
@@ -419,7 +421,7 @@ function drawStardewBuilding(ctx, b, time) {
   ctx.textAlign = "left";
 }
 
-export function createWorld(canvas) {
+function createWorld(canvas) {
   const screen = canvas.getContext("2d");
   const pixelCanvas = document.createElement("canvas");
   pixelCanvas.width = VIEW_W;
@@ -803,3 +805,6 @@ export function createWorld(canvas) {
     worldHeight: WORLD_HEIGHT
   };
 }
+
+VL.world = { STATIONS, WORLD_PETS, createWorld };
+})();

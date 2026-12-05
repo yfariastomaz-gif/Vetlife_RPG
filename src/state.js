@@ -1,22 +1,24 @@
-import { CHARACTERS, TASKS, MAP_AREAS } from "./data.js";
+(() => {
+const VL = (window.VetLife = window.VetLife || {});
+const { CHARACTERS, TASKS, MAP_AREAS } = VL.data;
 
 const SAVE_KEY = "vetlife-rpg-save-v2";
 
-export function levelBand(level) {
+function levelBand(level) {
   if (level <= 5) return "easy";
   if (level <= 10) return "medium";
   return "hard";
 }
 
-export function dailyTaskCount(level) {
+function dailyTaskCount(level) {
   return level <= 5 ? 5 : level <= 10 ? 15 : 20;
 }
 
-export function getUnlockedAreas(level) {
+function getUnlockedAreas(level) {
   return MAP_AREAS.filter(a => a.unlockLevel <= level);
 }
 
-export function getAreaForLevel(level) {
+function getAreaForLevel(level) {
   return MAP_AREAS.find(a => a.unlockLevel === level) || null;
 }
 
@@ -58,7 +60,7 @@ function pickTasks(level) {
   return chosen;
 }
 
-export function createState() {
+function createState() {
   return {
     level: 1,
     points: 0,
@@ -76,7 +78,7 @@ export function createState() {
   };
 }
 
-export function loadState() {
+function loadState() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return createState();
@@ -94,23 +96,23 @@ export function loadState() {
   }
 }
 
-export function saveState(state) {
+function saveState(state) {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({ ...state, lastSaved: Date.now() }));
   } catch {}
 }
 
-export function currentCharacter(state) {
+function currentCharacter(state) {
   return CHARACTERS.find(c => c.id === state.characterId) || CHARACTERS[0];
 }
 
-export function getProgress(state) {
+function getProgress(state) {
   const completed = state.tasks.filter(t => t.done).length;
   const total = dailyTaskCount(state.level);
   return { completed, total, ratio: total ? completed / total : 0 };
 }
 
-export function completeTask(state, taskId) {
+function completeTask(state, taskId) {
   const task = state.tasks.find(t => t.id === taskId);
   if (!task || task.done) return { ok: false, message: "Esta missão já foi concluída." };
   task.done = true;
@@ -133,13 +135,13 @@ export function completeTask(state, taskId) {
   };
 }
 
-export function advanceHour(state) {
+function advanceHour(state) {
   if (state.hour < 20) state.hour += 1;
   else return { ok: false, message: "A clínica já está no fim do expediente. Encerre o dia." };
   return { ok: true, message: `O relógio marcou ${String(state.hour).padStart(2, "0")}:00.` };
 }
 
-export function finishDay(state) {
+function finishDay(state) {
   const pending = state.tasks.filter(t => !t.done);
   const overdue = pending.filter(t => state.hour > t.deadline);
   const penalty = overdue.length * 8 + (pending.length - overdue.length) * 3;
@@ -180,10 +182,28 @@ export function finishDay(state) {
   return { message, levelUp, unlockedArea };
 }
 
-export function setCharacter(state, id) {
+function setCharacter(state, id) {
   if (CHARACTERS.some(c => c.id === id)) state.characterId = id;
 }
 
-export function clockText(state) {
+function clockText(state) {
   return `${String(state.hour).padStart(2, "0")}:${String(state.minute).padStart(2, "0")}`;
 }
+
+VL.state = {
+  levelBand,
+  dailyTaskCount,
+  getUnlockedAreas,
+  getAreaForLevel,
+  createState,
+  loadState,
+  saveState,
+  currentCharacter,
+  getProgress,
+  completeTask,
+  advanceHour,
+  finishDay,
+  setCharacter,
+  clockText
+};
+})();

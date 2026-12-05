@@ -1,6 +1,5 @@
-// Engine de Pixel Art estilo 16-bit (inspirado em Stardew Valley)
-// Gera sprites em canvases offscreen com caching para renderização nítida sem suavização.
-
+(() => {
+const VL = (window.VetLife = window.VetLife || {});
 const cache = new Map();
 
 function makeCanvas(w, h) {
@@ -14,7 +13,7 @@ function makeCanvas(w, h) {
 
 function drawGrid(grid, palette, scale = 1) {
   const h = grid.length;
-  const w = grid[0].length;
+  const w = Math.max(...grid.map(r => r.length));
   const { c, ctx } = makeCanvas(w * scale, h * scale);
   for (let y = 0; y < h; y++) {
     const row = grid[y];
@@ -452,23 +451,23 @@ function initSprites() {
   }
 }
 
-export function getPetSprite(key) {
+function getPetSprite(key) {
   initSprites();
   return cache.get(key) || cache.get("dog_golden");
 }
 
-export function getPlayerFrames(characterId) {
+function getPlayerFrames(characterId) {
   initSprites();
   return cache.get(`player_${characterId}`) || cache.get("player_mimi");
 }
 
-export function getPropSprite(key) {
+function getPropSprite(key) {
   initSprites();
   return cache.get(`prop_${key}`) || cache.get("prop_storage_box");
 }
 
 // Desenha um sprite pixelado centralizado em (x, y) no canvas do mundo
-export function drawPixelSprite(ctx, sprite, x, y, scale = 1, flipX = false) {
+function drawPixelSprite(ctx, sprite, x, y, scale = 1, flipX = false) {
   if (!sprite) return;
   const w = sprite.width * scale;
   const h = sprite.height * scale;
@@ -481,7 +480,7 @@ export function drawPixelSprite(ctx, sprite, x, y, scale = 1, flipX = false) {
 
 // Gera DataURL ampliado (crisp pixel art) para usar na UI HTML (avatares, modais, etc.)
 const urlCache = new Map();
-export function getCharacterPortraitURL(characterId, scale = 4) {
+function getCharacterPortraitURL(characterId, scale = 4) {
   const cacheKey = `portrait_${characterId}_${scale}`;
   if (urlCache.has(cacheKey)) return urlCache.get(cacheKey);
   const frames = getPlayerFrames(characterId);
@@ -493,7 +492,7 @@ export function getCharacterPortraitURL(characterId, scale = 4) {
   return url;
 }
 
-export function getPetPortraitURL(petKey, scale = 3) {
+function getPetPortraitURL(petKey, scale = 3) {
   const cacheKey = `pet_${petKey}_${scale}`;
   if (urlCache.has(cacheKey)) return urlCache.get(cacheKey);
   const sprite = getPetSprite(petKey);
@@ -503,3 +502,13 @@ export function getPetPortraitURL(petKey, scale = 3) {
   urlCache.set(cacheKey, url);
   return url;
 }
+
+VL.sprites = {
+  getPetSprite,
+  getPlayerFrames,
+  getPropSprite,
+  drawPixelSprite,
+  getCharacterPortraitURL,
+  getPetPortraitURL
+};
+})();

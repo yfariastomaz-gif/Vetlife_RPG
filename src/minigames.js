@@ -1,4 +1,6 @@
-import { getPetSprite, getPropSprite, drawPixelSprite } from "./sprites.js";
+(() => {
+const VL = (window.VetLife = window.VetLife || {});
+const { getPetSprite, getPropSprite, drawPixelSprite } = VL.sprites;
 
 const W = 380;
 const H = 220;
@@ -23,7 +25,7 @@ const TASK_TITLES = {
 
 const PET_POOL = ["dog_golden", "cat_orange", "cat_gray", "rabbit_cream", "dog_floppy", "dog_husky"];
 
-export function runTaskMinigame(task, { openModal, closeModal, toast }, onSuccess) {
+function runTaskMinigame(task, { openModal, closeModal, toast }, onSuccess) {
   const action = task.action || "organize";
   const [title, hint] = TASK_TITLES[action] || TASK_TITLES.organize;
   const petKey = PET_POOL[Math.abs((task.name || "").length) % PET_POOL.length];
@@ -986,3 +988,6 @@ function buildGame(action, petKey, api) {
     }
   };
 }
+
+VL.minigames = { runTaskMinigame };
+})();
