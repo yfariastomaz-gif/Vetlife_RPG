@@ -4,8 +4,24 @@
 
 ---
 
+## 📱 Baixar e Instalar no Android (APK)
+
+Você pode instalar o **VetLife RPG** diretamente no seu celular Android usando o arquivo APK incluído no repositório:
+
+- ⬇️ **[Baixar VetLife-RPG.apk (Direto do Repositório)](https://github.com/yfariastomaz-gif/Vetlife_RPG/raw/main/VetLife-RPG.apk)** (`3,63 MB`)
+- 📦 **[Baixar pela Página de Releases (Versão mais recente)](https://github.com/yfariastomaz-gif/Vetlife_RPG/releases/download/latest-apk/VetLife-RPG.apk)**
+
+### Passo a passo para instalar no celular:
+1. Toque no link acima pelo navegador do seu Android para baixar o arquivo `VetLife-RPG.apk` (ou copie o arquivo [VetLife-RPG.apk](./VetLife-RPG.apk) para o celular).
+2. Abra o arquivo baixado na barra de notificações ou no gerenciador de arquivos (**Downloads**).
+3. Se o Android solicitar permissão de segurança, toque em **Configurações** → ative **Permitir desta fonte** (*Fontes desconhecidas*).
+4. Toque em **Instalar** e abra o aplicativo **VetLife RPG** na tela inicial!
+
+---
+
 ## 📋 Índice
 
+- [Baixar e Instalar no Android (APK)](#-baixar-e-instalar-no-android-apk)
 - [Visão Geral](#-visão-geral)
 - [Destaques da Nova Versão](#-destaques-da-nova-versão)
 - [Personagens e Especializações](#-personagens-e-especializações)
@@ -192,7 +208,8 @@ Vetlife_RPG/
 ├── index.html          # Estrutura da aplicação, canvas principal, HUD, controles táteis e modais
 ├── manifest.json       # Manifesto PWA para instalação mobile
 ├── package.json        # Script prepare-www para empacotamento Android
-├── README.md           # Documentação completa do projeto
+├── README.md           # Documentação completa e link direto de instalação do APK
+├── VetLife-RPG.apk     # Instalador Android compilado (pronto para download e instalação)
 └── src/
     ├── data.js         # Personagens, 15 áreas desbloqueáveis (MAP_AREAS), 27 tarefas e FAQ
     ├── main.js         # Game loop, teclado, áudio Web Audio API e controle de expediente
