@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17251f" />
+  <title>VetLife RPG — Clínica & Companhia</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="VetLife RPG início">
+        <span class="brand-mark">✚</span>
+        <span><strong>VETLIFE</strong><small>CLÍNICA & COMPANHIA</small></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span> TURNO EM ANDAMENTO <span id="clockLabel">08:00</span></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="soundButton" title="Ativar/desativar som" aria-label="Som">♫</button>
+        <button class="icon-btn" id="helpButton" title="Ajuda" aria-label="Ajuda">?</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="world-column">
+        <div class="section-heading">
+          <div><span class="eyebrow">SEU ESPAÇO DE TRABALHO</span><h1>Uma clínica cheia de vida.</h1></div>
+          <div class="day-chip"><span>☀</span><span id="dayLabel">DIA 01</span></div>
+        </div>
+        <div class="world-frame">
+          <canvas id="gameCanvas" width="960" height="600" aria-label="Mapa jogável da clínica veterinária"></canvas>
+          <div class="world-vignette"></div>
+          <div class="world-tip"><kbd>WASD</kbd> <kbd>↑↓←→</kbd> mover <span>·</span> <kbd>E</kbd> interagir</div>
+          <div class="interaction-prompt hidden" id="interactionPrompt">E&nbsp; INTERAGIR</div>
+        </div>
+        <div class="world-footer">
+          <div class="location-indicator"><span class="location-dot"></span><span id="locationLabel">Recepção da clínica</span></div>
+          <div class="footer-note">Explore a clínica e cuide de cada paciente.</div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="profile-card panel">
+          <div class="profile-top"><span class="eyebrow">SEU PERFIL</span><span class="rank-pill" id="rankLabel">APRENDIZ</span></div>
+          <div class="profile-main">
+            <div class="avatar-frame" id="avatarFrame"><span id="avatarEmoji">🐱</span></div>
+            <div class="profile-copy"><h2 id="characterName">Mimi</h2><p id="characterSkill">Especialista em higiene</p><div class="level-line"><strong id="levelLabel">NÍVEL 1</strong><span id="xpLabel">0 / 100 XP</span></div></div>
+          </div>
+          <div class="xp-track"><span id="xpBar"></span></div>
+          <div class="profile-stats">
+            <div><small>PONTOS</small><strong id="pointsLabel">000</strong></div>
+            <div><small>MISSÕES</small><strong id="missionsLabel">0 / 5</strong></div>
+            <div><small>MOEDAS</small><strong id="coinsLabel">25</strong></div>
+          </div>
+        </section>
+
+        <section class="panel mission-panel">
+          <div class="panel-heading"><div><span class="eyebrow">ROTINA DA CLÍNICA</span><h2>Missões do dia</h2></div><span class="count-badge" id="missionCount">0/5</span></div>
+          <div class="mission-progress"><span id="missionBar"></span></div>
+          <div id="missionList" class="mission-list"></div>
+          <div class="mission-foot"><span>⏱ Prazos contam no relógio do jogo</span><button class="text-button" id="skipTimeButton">Avançar 1h →</button></div>
+        </section>
+
+        <section class="panel quick-panel">
+          <div class="panel-heading"><div><span class="eyebrow">ATALHOS</span><h2>Central da clínica</h2></div><span class="panel-icon">⌘</span></div>
+          <div class="quick-actions">
+            <button class="quick-action" id="journalButton"><span>▤</span><b>Diário</b><small>Seu progresso</small></button>
+            <button class="quick-action" id="faqButton"><span>☷</span><b>Ajuda</b><small>Dúvidas comuns</small></button>
+            <button class="quick-action" id="endDayButton"><span>☾</span><b>Encerrar dia</b><small>Fechar expediente</small></button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer"><span>VETLIFE RPG <i>•</i> PROTÓTIPO JOGÁVEL</span><span>Feito com carinho por quem ama os animais <b>♥</b></span></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+      <span class="eyebrow" id="modalEyebrow">VETLIFE</span>
+      <h2 id="modalTitle">Título</h2>
+      <div id="modalContent"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
