@@ -1,0 +1,8 @@
+{
+  "appId": "com.vetlife.rpg",
+  "appName": "VetLife RPG",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

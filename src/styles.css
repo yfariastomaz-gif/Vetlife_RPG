@@ -21,3 +21,10 @@ button,.day-chip,.rank-pill,.count-badge{border-radius:4px!important;}
 .area-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .area-pill{padding:7px 9px;border-radius:6px;background:#e4dac2;color:#736a57;font-size:11px;border:1px solid #cfc2a4}
 .area-pill.is-open{background:#dcecc8;color:#2e4a27;border-color:#88b36d;font-weight:700}
+.touch-controls{position:absolute;inset:auto 12px 12px 12px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5}
+.touch-dpad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px;pointer-events:auto}
+.touch-btn,.touch-action-btn{border:2px solid #f2d59b;background:rgba(23,37,31,.82);color:#f5eddc;font-weight:900;font-size:15px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 #101c17}
+.touch-btn.up{grid-column:2;grid-row:1}.touch-btn.left{grid-column:1;grid-row:2}.touch-btn.down{grid-column:2;grid-row:2}.touch-btn.right{grid-column:3;grid-row:2}
+.touch-btn.active,.touch-btn:active,.touch-action-btn:active{background:#e8bd72;color:#17251f;transform:translateY(2px);box-shadow:none}
+.touch-action-btn{pointer-events:auto;padding:12px 15px;font-size:11px;letter-spacing:.7px;background:rgba(49,86,64,.9)}
+@media(max-width:780px){.world-tip{display:none}}

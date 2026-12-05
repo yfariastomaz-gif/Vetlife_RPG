@@ -12,6 +12,7 @@ let keys = {};
 let lastFrame = 0;
 let soundEnabled = state.sound || false;
 let audioCtx = null;
+const touchDir = { up: false, down: false, left: false, right: false };
 
 function playTone(freq = 520, duration = 0.08, type = "triangle") {
   if (!soundEnabled) return;
@@ -71,10 +72,10 @@ function interact() {
 
 function move(dt) {
   let dx = 0, dy = 0;
-  if (keys.ArrowLeft || keys.a || keys.A) dx -= 1;
-  if (keys.ArrowRight || keys.d || keys.D) dx += 1;
-  if (keys.ArrowUp || keys.w || keys.W) dy -= 1;
-  if (keys.ArrowDown || keys.s || keys.S) dy += 1;
+  if (keys.ArrowLeft || keys.a || keys.A || touchDir.left) dx -= 1;
+  if (keys.ArrowRight || keys.d || keys.D || touchDir.right) dx += 1;
+  if (keys.ArrowUp || keys.w || keys.W || touchDir.up) dy -= 1;
+  if (keys.ArrowDown || keys.s || keys.S || touchDir.down) dy += 1;
   world.movePlayer(state, dx, dy, dt, lockedArea => {
     ui.toast(`🔒 "${lockedArea.name}" desbloqueia no Nível ${lockedArea.unlockLevel}!`);
   });
@@ -104,6 +105,34 @@ document.addEventListener("keyup", e => {
 });
 window.addEventListener("blur", () => {
   keys = {};
+  touchDir.up = touchDir.down = touchDir.left = touchDir.right = false;
+});
+
+// Controles táteis para Android / Mobile
+const touchControlsEl = document.getElementById("touchControls");
+const touchToggleBtn = document.getElementById("touchToggleButton");
+const isTouchDevice = ("ontouchstart" in window) || navigator.maxTouchPoints > 0 || window.innerWidth <= 820;
+let touchVisible = isTouchDevice;
+const syncTouchUI = () => {
+  touchControlsEl?.classList.toggle("hidden", !touchVisible);
+  if (touchToggleBtn) touchToggleBtn.style.color = touchVisible ? "#e8bd72" : "";
+};
+syncTouchUI();
+touchToggleBtn?.addEventListener("click", () => {
+  touchVisible = !touchVisible;
+  syncTouchUI();
+});
+document.querySelectorAll(".touch-btn").forEach(btn => {
+  const dir = btn.dataset.dir;
+  const setDir = active => e => { e.preventDefault(); touchDir[dir] = active; btn.classList.toggle("active", active); };
+  btn.addEventListener("pointerdown", setDir(true));
+  btn.addEventListener("pointerup", setDir(false));
+  btn.addEventListener("pointercancel", setDir(false));
+  btn.addEventListener("pointerleave", setDir(false));
+});
+document.getElementById("touchInteractBtn")?.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  interact();
 });
 
 document.getElementById("skipTimeButton").addEventListener("click", () => {

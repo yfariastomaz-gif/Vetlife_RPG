@@ -41,6 +41,10 @@ Em **VetLife RPG — Clínica & Companhia**, você assume o turno diário de uma
 - **Efeitos Sonoros Retrô (Web Audio API)**:
   - Áudio sintetizado em tempo real ativável pelo botão `♫` no topo.
 
+- **Versão Android (APK & Controles Táteis)**:
+  - Controles direcionais na tela (D-Pad + botão **E · INTERAGIR**) ativados automaticamente em celulares/tablets ou pelo botão `🎮` no topo.
+  - Suporte a PWA (`manifest.json` + `icon.svg`) e pipeline automático de geração de **APK Android** via **GitHub Actions + Capacitor** (`.github/workflows/build-apk.yml`).
+
 ---
 
 ## 🧑‍⚕️ Personagens e Especializações
@@ -161,15 +165,33 @@ Acesse `http://localhost:8000` no navegador.
 npx serve .
 ```
 
+### Opção 5: Android (APK via GitHub Actions ou PWA)
+Como este projeto utiliza **Capacitor + GitHub Actions**, toda atualização enviada para a branch `main` gera automaticamente o arquivo **`VetLife-RPG.apk`**:
+1. Acesse a aba **Releases** (`latest-apk`) ou **Actions → Build Android APK** no repositório do GitHub.
+2. Baixe o arquivo `VetLife-RPG.apk` no seu celular Android e instale (habilitando *Instalar apps desconhecidos*, se solicitado).
+3. Também é possível gerar localmente caso tenha **Node.js 20**, **Java 17** e **Android SDK** instalados:
+   ```bash
+   npm run prepare-www
+   npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+   npx cap add android && npx cap sync android
+   cd android && ./gradlew assembleDebug
+   ```
+
 ---
 
 ## 🧱 Arquitetura e Estrutura de Arquivos
 
 ```text
 Vetlife_RPG/
+├── .github/workflows/
+│   └── build-apk.yml   # Compilação automática do VetLife-RPG.apk via Capacitor no GitHub Actions
 ├── .vscode/
 │   └── settings.json   # Configuração UTF-8, formatOnSave e porta 5500 do Live Server
-├── index.html          # Estrutura da aplicação, canvas principal, HUD e modais
+├── capacitor.config.json # Configuração do app Android (com.vetlife.rpg)
+├── icon.svg            # Ícone vetorial pixel-art do aplicativo
+├── index.html          # Estrutura da aplicação, canvas principal, HUD, controles táteis e modais
+├── manifest.json       # Manifesto PWA para instalação mobile
+├── package.json        # Script prepare-www para empacotamento Android
 ├── README.md           # Documentação completa do projeto
 └── src/
     ├── data.js         # Personagens, 15 áreas desbloqueáveis (MAP_AREAS), 27 tarefas e FAQ

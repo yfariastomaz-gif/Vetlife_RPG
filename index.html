@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17251f" />
   <title>VetLife RPG — Clínica & Companhia</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="stylesheet" href="./src/styles.css" />
 </head>
 <body>
@@ -16,6 +18,7 @@
       </a>
       <div class="topbar-center"><span class="live-dot"></span> TURNO EM ANDAMENTO <span id="clockLabel">08:00</span></div>
       <div class="topbar-actions">
+        <button class="icon-btn" id="touchToggleButton" title="Controles na tela (Celular)" aria-label="Controles na tela">🎮</button>
         <button class="icon-btn" id="soundButton" title="Ativar/desativar som" aria-label="Som">♫</button>
         <button class="icon-btn" id="helpButton" title="Ajuda" aria-label="Ajuda">?</button>
       </div>
@@ -32,6 +35,15 @@
           <div class="world-vignette"></div>
           <div class="world-tip"><kbd>WASD</kbd> <kbd>↑↓←→</kbd> mover <span>·</span> <kbd>E</kbd> interagir</div>
           <div class="interaction-prompt hidden" id="interactionPrompt">E&nbsp; INTERAGIR</div>
+          <div class="touch-controls hidden" id="touchControls" aria-label="Controles de toque">
+            <div class="touch-dpad">
+              <button type="button" class="touch-btn up" data-dir="up" aria-label="Mover para cima">▲</button>
+              <button type="button" class="touch-btn left" data-dir="left" aria-label="Mover para esquerda">◀</button>
+              <button type="button" class="touch-btn down" data-dir="down" aria-label="Mover para baixo">▼</button>
+              <button type="button" class="touch-btn right" data-dir="right" aria-label="Mover para direita">▶</button>
+            </div>
+            <button type="button" class="touch-action-btn" id="touchInteractBtn" aria-label="Interagir">E · INTERAGIR</button>
+          </div>
         </div>
         <div class="world-footer">
           <div class="location-indicator"><span class="location-dot"></span><span id="locationLabel">Recepção da clínica</span></div>

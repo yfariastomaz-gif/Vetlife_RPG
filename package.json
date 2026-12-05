@@ -1,0 +1,8 @@
+{
+  "name": "vetlife-rpg",
+  "version": "1.0.0",
+  "description": "VetLife RPG — Clínica & Companhia (Pixel Art RPG + 15 Minigames)",
+  "scripts": {
+    "prepare-www": "node -e \"const fs=require('fs');fs.mkdirSync('www/src',{recursive:true});['index.html','manifest.json','icon.svg'].forEach(f=>fs.copyFileSync(f,'www/'+f));fs.cpSync('src','www/src',{recursive:true});\""
+  }
+}
